@@ -1,0 +1,19 @@
+<header class="head head--wide">
+  <div class="wrap head__in">
+    <div class="head__a">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ home }}">{{ t.nav.home }}</a><span aria-hidden="true">/</span><span aria-current="page">{{ t.blog.title }}</span></nav>
+      <p class="kicker">Articles &amp; guides</p>
+      <h1 class="h1">The Aurora Tech <em>blog.</em></h1>
+    </div>
+    <div class="head__b">
+      <p class="lede">Plain-language articles on AI, websites, data and growing a business online. No jargon, no hype.</p>
+    </div>
+  </div>
+</header>
+<div class="wrap">
+  <ul class="chips chips--filter" aria-label="Filter by topic"><li><button type="button" class="chip is-on" aria-pressed="true" data-filter="*">{{ t.blog.all }}</button></li>{{ chips }}</ul>
+</div>
+<section class="wrap blog-grid" aria-label="{{ t.blog.title }}">
+{{ grid }}
+</section>
+{% include "partials/cta.html" %}

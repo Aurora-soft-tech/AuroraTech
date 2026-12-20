@@ -1,0 +1,19 @@
+<header class="head head--wide">
+  <div class="wrap head__in">
+    <div class="head__a">
+      <nav class="crumbs" aria-label="مسار التنقل"><a href="{{ home }}">{{ t.nav.home }}</a><span aria-hidden="true">/</span><span aria-current="page">{{ t.blog.title }}</span></nav>
+      <p class="kicker">مقالات ونصائح</p>
+      <h1 class="h1">مدونة <em>أورورا تك.</em></h1>
+    </div>
+    <div class="head__b">
+      <p class="lede">مقالات بلغة بسيطة عن الذكاء الاصطناعي والمواقع والبيانات وتنمية أعمالك على الإنترنت. بلا مصطلحات معقّدة، وبلا مبالغة.</p>
+    </div>
+  </div>
+</header>
+<div class="wrap">
+  <ul class="chips chips--filter" aria-label="تصفية حسب الموضوع"><li><button type="button" class="chip is-on" aria-pressed="true" data-filter="*">{{ t.blog.all }}</button></li>{{ chips }}</ul>
+</div>
+<section class="wrap blog-grid" aria-label="{{ t.blog.title }}">
+{{ grid }}
+</section>
+{% include "partials/cta.html" %}

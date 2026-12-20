@@ -1,0 +1,42 @@
+<article class="post" style="--c:{{ service_color }}">
+  <header class="head head--post">
+    <div class="wrap head__in">
+      <div class="head__a">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ home }}">{{ t.nav.home }}</a><span aria-hidden="true">/</span><a href="{{ blog_href }}">{{ t.blog.title }}</a></nav>
+        <p class="post__meta"><span class="post__cat">{{ category }}</span><span>{{ minutes }} {{ t.blog.min }}</span><time datetime="{{ date_iso }}">{{ date_h }}</time></p>
+        <h1 class="post__title">{{ title }}</h1>
+      </div>
+      <div class="head__b">
+        <p class="post__desc">{{ description }}</p>
+        <p class="post__by">{{ t.blog.by }}</p>
+      </div>
+      <figure class="post__cover"><img src="{{ cover }}" alt="" width="1600" height="900" fetchpriority="high"></figure>
+    </div>
+  </header>
+  <div class="post__layout wrap">
+    <nav class="post__toc" aria-label="{{ t.blog.toc }}">
+      <p class="post__h">{{ t.blog.toc }}</p>
+      <ol>{{ toc }}</ol>
+    </nav>
+    <div class="prose">
+{{ body }}
+    </div>
+    <aside class="post__side">
+      <div class="post__cta">
+        <p>{{ cta_text }}</p>
+        <a class="btn btn--light btn--sm" href="{{ cta_href }}"><span>{{ cta_btn }}</span></a>
+      </div>
+      <a class="post__service" href="{{ service_href }}"><span class="post__h">{{ t.doc.related_service }}</span>{{ service_name }} <i aria-hidden="true">→</i></a>
+      <div class="post__share">
+        <p class="post__h">{{ t.blog.share }}</p>
+        <a href="{{ share_li }}" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="{{ share_x }}" target="_blank" rel="noopener">X</a>
+        <a href="{{ share_wa }}" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </aside>
+  </div>
+  <section class="sec sec--more" aria-labelledby="related"><div class="wrap">
+    <div class="sec__head"><h2 class="h2" id="related">{{ t.blog.related }}</h2><a class="btn btn--ghost btn--sm" href="{{ blog_href }}"><span>{{ t.blog.back }}</span></a></div>
+    <div class="sec__body"><div class="blog-grid blog-grid--related">{{ related }}</div></div>
+  </div></section>
+</article>

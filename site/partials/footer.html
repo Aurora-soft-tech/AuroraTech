@@ -1,0 +1,52 @@
+<footer class="site-footer">
+  <div class="site-footer__grid">
+    <div class="site-footer__brand">
+      <a href="{{ home }}" class="nav__brand" aria-label="{{ t.nav.home_label }}">
+        <img src="/assets/brand/mark.svg" alt="" width="22" height="38" loading="lazy">
+        <span class="nav__word" lang="en">{{ t.brand_word }}</span>
+      </a>
+      <p>{{ t.footer.blurb }}</p>
+      <a class="btn btn--light btn--sm" href="{{ t.paths.contact }}"><span>{{ t.nav.start }}</span></a>
+    </div>
+    <nav aria-labelledby="f-services">
+      <h2 id="f-services" class="site-footer__h">{{ t.nav.services }}</h2>
+      <ul>
+{{ footer_services }}
+      </ul>
+    </nav>
+    <nav aria-labelledby="f-company">
+      <h2 id="f-company" class="site-footer__h">{{ t.footer.company }}</h2>
+      <ul>
+        <li><a href="{{ t.paths.about }}">{{ t.nav.about }}</a></li>
+        <li><a href="{{ t.paths.work }}">{{ t.nav.work }}</a></li>
+        <li><a href="{{ t.paths.snapplyze }}" lang="en">Snapplyze</a></li>
+        <li><a href="{{ t.paths.blog }}">{{ t.nav.blog }}</a></li>
+        <li><a href="{{ t.paths.faq }}">{{ t.nav.faq }}</a></li>
+        <li><a href="{{ t.paths.contact }}">{{ t.nav.contact }}</a></li>
+        <li><a href="https://forms.gle/auo2Fq7QRErQFGbt9" target="_blank" rel="noopener">{{ t.footer.apply }} ↗</a></li>
+      </ul>
+    </nav>
+    <div class="site-footer__contact">
+      <h2 class="site-footer__h">{{ t.footer.contact }}</h2>
+      <ul>
+        <li><a href="mailto:info@auroratech.me">info@auroratech.me</a></li>
+        <li><a href="tel:+201033573845" dir="ltr">+20 103 357 3845</a></li>
+        <li><a href="tel:+201069965752" dir="ltr">+20 106 996 5752</a></li>
+        <li class="site-footer__pdf">{{ t.footer.portfolio }}
+          <a href="{{ portfolio.en }}" target="_blank" rel="noopener" hreflang="en" lang="en">English</a>
+          <a href="{{ portfolio.ar }}" target="_blank" rel="noopener" hreflang="ar" lang="ar">العربية</a>
+        </li>
+        <li class="site-footer__social">
+          <a href="https://www.linkedin.com/company/aurora-software-tech/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://www.instagram.com/auroratech.me/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.facebook.com/profile.php?id=61551227603812" target="_blank" rel="noopener">Facebook</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="site-footer__base">
+    <span>© {{ year }} Aurora Tech · {{ t.footer.made }}</span>
+    <span class="site-footer__legal"><a href="{{ t.paths.privacy }}">{{ t.nav.privacy }}</a>
+    <a href="{{ switch_href }}" hreflang="{{ t.switch_lang }}" lang="{{ t.switch_lang }}">{{ t.switch_label }}</a></span>
+  </div>
+</footer>

@@ -7,15 +7,54 @@ datasource db {
     url      = env("DATABASE_URL")
 }
 
+// Blog posts. One row per language: an English and an Arabic version of the same article share a
+// `slug`, which links the two (hreflang, language switch). Posts from the old site have no slug and
+// stay reachable at /blog/<id>/.
 model Blog {
-    id          String   @id @default(cuid())
-    image       String
+    id          String    @id @default(cuid())
+    slug        String?
+    locale      String    @default("en") // "en" | "ar"
+    image       String // cover picture (16:9): a full URL or a path under /public
+    ogImage     String? // 1200×630 share picture; falls back to the default one
     title       String
-    content     String
+    content     String // Markdown
     description String
     keywords    String[]
+    category    String? // the filter chip on /blog/
+    cta         String? // the closing call to action; mentioning Snapplyze points its button to Snapplyze
+    service     String? // content key of the service linked under the article, e.g. "services/ai"
+    publishedAt DateTime? // the date shown on the article (falls back to createdAt)
+    createdAt   DateTime  @default(now())
+    updatedAt   DateTime  @updatedAt
+
+    @@unique([slug, locale])
+    @@map("blogs")
+}
+
+// Projects shown under /work/ (Snapplyze, our own product, has a page of its own in content/pages).
+// One row per language, linked by `slug`. `body` is Markdown: every "## heading" becomes a section.
+model CaseStudy {
+    id          String   @id @default(cuid())
+    slug        String
+    locale      String   @default("en")
+    order       Int      @default(0) // position in lists (Snapplyze is 0)
+    name        String
+    card        String // the short text in lists
+    kicker      String // "Case study · Fashion · Online store"
+    h1          String // *words* get the aurora colours
+    title       String // <title> for search results
+    description String // meta description
+    lede        String
+    body        String
+    url         String? // the live site; no url = no "visit" button
+    services    String[] // service slugs, e.g. ["web-development", "ui-ux-design"]
+    facts       Json // [["Industry", "Fashion"], ...]
+    cover       String // 1920×1016
+    coverMobile String // 1000×529
+    images      Json // gallery: [{ "src", "alt", "width", "height" }]; the first one is the cover's alt text
     createdAt   DateTime @default(now())
     updatedAt   DateTime @updatedAt
 
-    @@map("blogs")
+    @@unique([slug, locale])
+    @@map("case_studies")
 }
