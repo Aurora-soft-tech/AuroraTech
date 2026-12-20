@@ -1,0 +1,28 @@
+<form class="form" id="contact-form" novalidate>
+  <fieldset class="form__needs">
+    <legend>{{ t.form.needs }}</legend>
+    <label><input type="checkbox" name="need" value="AI & chatbots" data-key="ai"><span>{{ t.form.n_ai }}</span></label>
+    <label><input type="checkbox" name="need" value="Website" data-key="web"><span>{{ t.form.n_web }}</span></label>
+    <label><input type="checkbox" name="need" value="Mobile app" data-key="mobile"><span>{{ t.form.n_mobile }}</span></label>
+    <label><input type="checkbox" name="need" value="Design" data-key="design"><span>{{ t.form.n_design }}</span></label>
+    <label><input type="checkbox" name="need" value="Digital marketing" data-key="marketing"><span>{{ t.form.n_marketing }}</span></label>
+    <label><input type="checkbox" name="need" value="Data & dashboards" data-key="data"><span>{{ t.form.n_data }}</span></label>
+    <label><input type="checkbox" name="need" value="Snapplyze" data-key="snapplyze"><span lang="en">{{ t.form.n_snap }}</span></label>
+  </fieldset>
+  <div class="form__row">
+    <label class="field"><span>{{ t.form.name }}</span><input name="name" required minlength="2" maxlength="60" autocomplete="name"></label>
+    <label class="field"><span>{{ t.form.email }}</span><input name="email" type="email" required autocomplete="email" dir="ltr"></label>
+  </div>
+  <div class="form__row">
+    <label class="field"><span>{{ t.form.phone }} <i>{{ t.form.optional }}</i></span><input name="phone" type="tel" autocomplete="tel" dir="ltr"></label>
+    <label class="field"><span>{{ t.form.company }} <i>{{ t.form.optional }}</i></span><input name="company" maxlength="80" autocomplete="organization"></label>
+  </div>
+  <!-- left empty by people (it is hidden); bots fill every field -->
+  <label class="form__hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+  <label class="field"><span>{{ t.form.message }}</span><textarea name="message" rows="4" required minlength="10" maxlength="3000" placeholder="{{ t.form.message_ph }}"></textarea></label>
+  <div class="form__foot">
+    <button class="btn btn--light" type="submit"><span>{{ t.form.send }}</span></button>
+    <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
+  </div>
+  <p class="form__privacy">{{ t.form.privacy }} <a href="{{ t.paths.privacy }}">{{ t.nav.privacy }}</a></p>
+</form>

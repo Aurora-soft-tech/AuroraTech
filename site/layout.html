@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="{{ lang }}" dir="{{ dir }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+{{ head }}
+<meta name="theme-color" content="#02060c">
+<meta name="color-scheme" content="dark">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="/assets/brand/mark.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<!-- first in line: if a font sheet arrives before this rule, Chrome drops the page-to-page fade -->
+<style>@view-transition { navigation: auto; }</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="{{ fonts }}">
+<link rel="stylesheet" href="{{ css_href }}">
+<noscript><style>
+.reveal-up, .chat .chat__msg { opacity: 1 !important; transform: none !important; }
+.panel > .h1, .panel > .h2, .atlas__head .h2 { clip-path: none !important; }
+.play-pill, .scroll-cue, .weave-load, .sound, .menu-btn { display: none !important; }
+</style></noscript>
+<script type="importmap">{{ importmap }}</script>
+{{ preloads }}
+{{ schema }}
+</head>
+<body class="{{ body_class }}">
+<a class="skip" href="#main">{{ t.nav.skip }}</a>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="scrim" aria-hidden="true"><i class="scrim__s"></i><i class="scrim__e"></i><i class="scrim__b"></i></div>
+<div id="labels" class="labels" aria-hidden="true"></div>
+{% include "partials/nav.html" %}
+<main id="main">
+{{ main }}
+</main>
+{% include "partials/footer.html" %}
+<canvas id="cursor-thread" aria-hidden="true"></canvas>
+<script type="module" src="{{ entry_src }}"></script>
+</body>
+</html>

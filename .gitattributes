@@ -1,0 +1,11 @@
+# text files are stored and checked out with LF everywhere (Windows, macOS, Vercel's Linux build)
+* text=auto eol=lf
+
+# binary assets: never touched
+*.png binary
+*.jpg binary
+*.webp binary
+*.ico binary
+*.glb binary
+*.pdf binary
+*.blend binary

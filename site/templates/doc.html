@@ -1,0 +1,25 @@
+<article class="doc doc--{{ kind }}" style="--c:{{ color }}">
+  <header class="head head--{{ shape }}">
+    <div class="wrap head__in">
+      <div class="head__a">
+        {{ crumbs }}
+        <p class="kicker">{{ kicker }}</p>
+        <h1 class="h1">{{ h1 }}</h1>
+      </div>
+      <div class="head__b">
+        <p class="lede">{{ lede }}</p>
+        {{ ctas }}
+        {{ jump }}
+      </div>
+      {{ picture }}
+    </div>
+  </header>
+  {{ cover }}
+  {{ facts }}
+  {{ listing }}
+{{ body }}
+  {{ gallery }}
+  {{ related }}
+  <p class="wrap doc__updated">{{ t.doc.updated }} <time datetime="{{ updated }}">{{ updated_h }}</time></p>
+  {% include "partials/cta.html" %}
+</article>
