@@ -53,7 +53,7 @@ export type Post = {
     minutes: number
     cover: string
     og: string
-    legacy: boolean // written on the old site (no slug): GitHub-flavoured Markdown, see md/legacy.ts
+    legacy: boolean // written on the old site: GitHub-flavoured Markdown, see md/legacy.ts
 }
 
 const iso = (d: Date) => d.toISOString().slice(0, 10)
@@ -152,6 +152,10 @@ export const ofKind = (all: Record<string, Doc>, ...kinds: Doc['kind'][]) =>
 
 export const docUrl = (lang: Lang, d: Doc) => url(lang, `/${d.key}/`)
 
+/** Posts written on the old site have no slug (English, /blog/<id>/), or the English post's id as
+ *  their slug (their Arabic versions, /ar/blog/<id>/; see prisma/sql/2026-12-20-redesign.sql). */
+const fromOldSite = (slug: string | null) => slug == null || /^c[a-z0-9]{20,30}$/.test(slug)
+
 export const posts = cache(async (lang: Lang): Promise<Post[]> => {
     const rows = await safely('blog posts', () => prisma.blog.findMany({ where: { locale: lang } }), [])
     const fallbackCta = I18N[lang].doc.cta as string
@@ -167,7 +171,7 @@ export const posts = cache(async (lang: Lang): Promise<Post[]> => {
                     id: r.id, slug, title: r.title, description: r.description, category: r.category ?? '', cta: cta || fallbackCta,
                     body: r.content, date: iso(date), updated: iso(r.updatedAt > date ? r.updatedAt : date), service: r.service ?? 'services',
                     keywords: r.keywords, ctaKind: /snapplyze|سنابلايز/i.test(cta) ? 'snapplyze' : 'contact', minutes: readingMinutes(r.content, lang),
-                    cover: r.image || '/assets/blog/default.webp', og, legacy: r.slug == null,
+                    cover: r.image || '/assets/blog/default.webp', og, legacy: fromOldSite(r.slug),
                 } satisfies Post,
             }
         })

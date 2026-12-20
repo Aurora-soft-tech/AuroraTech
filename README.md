@@ -85,7 +85,7 @@ One row in `blogs` per article and language. Give the English and the Arabic row
 | `category`, `service`, `cta` | the label, the service linked under the article (`services/ai`), the closing line (mentioning Snapplyze points the button to Snapplyze) |
 | `publishedAt` | the date shown; empty → `createdAt` |
 
-Posts written on the old site have no `slug`: they keep their old address `/blog/<id>/` and are read as GitHub-flavoured Markdown (`src/site/md/legacy.ts`), so code blocks and pictures still work.
+Posts written on the old site have no `slug`; their Arabic versions use the English post's id as slug. They keep their old addresses `/blog/<id>/` and `/ar/blog/<id>/` and are read as GitHub-flavoured Markdown (`src/site/md/legacy.ts`), so code blocks and pictures still work.
 
 Covers: save a 16:9 PNG as `design/blog-covers/<slug>.png` and run `python3 tools/images.py`. That writes `public/assets/blog/<slug>.webp` and `<slug>-og.jpg`; commit them and point `image`/`ogImage` at them, or upload pictures elsewhere and use their URLs.
 
